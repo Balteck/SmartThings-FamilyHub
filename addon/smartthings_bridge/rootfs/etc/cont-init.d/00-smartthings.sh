@@ -24,8 +24,17 @@ fi
 
 # Announce the bridge to Home Assistant so the smartthings_app integration can
 # pick URL and token automatically (Supervisor discovery, no manual config).
+# The real internal hostname is the container hostname: Supervisor builds it
+# from the installed slug. For apps from a custom Git repository the slug is
+# prefixed with the repository hash (e.g. 4e96c00e_smartthings_bridge ->
+# 4e96c00e-smartthings-bridge), so a fixed name does not resolve.
+BRIDGE_HOST="$(hostname 2>/dev/null || true)"
+if [ -z "${BRIDGE_HOST}" ] || [ "${BRIDGE_HOST}" = "localhost" ]; then
+    BRIDGE_HOST="smartthings-bridge"
+fi
+bashio::log.info "Bridge discovery URL: http://${BRIDGE_HOST}:8765"
 if bashio::discovery smartthings_app "$(bashio::var.json \
-        bridge_url "http://smartthings-bridge:8765" \
+        bridge_url "http://${BRIDGE_HOST}:8765" \
         bridge_token "${BRIDGE_TOKEN}")" >/dev/null 2>&1; then
     bashio::log.info "Discovery sent to Home Assistant (service smartthings_app)"
 else

@@ -227,7 +227,7 @@ on HA OS; older releases mounted it inside apps as `/addons`).
    the Samsung Account following `addon/smartthings_bridge/DOCS.md` step 2.
 3. Copy `custom_components/smartthings_app/` into HA `/config/custom_components/`
    and restart Home Assistant. The app sends the Supervisor discovery, so the
-   integration is proposed with `http://smartthings-bridge:8765` and the token
+   integration is proposed with the addon internal URL (from the addon log) and the token
    already filled; choose the appliance.
 
 Updating: for the Git route use the store's update/reload; for the local route

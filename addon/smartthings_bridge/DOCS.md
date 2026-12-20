@@ -100,7 +100,7 @@ message (`service: smartthings_app`) with the bridge URL and token:
 
 ```bash
 # what the addon publishes (00-smartthings.sh)
-smartthings_app -> { "bridge_url": "http://smartthings-bridge:8765",
+smartthings_app -> { "bridge_url": "http://<addon-hostname>:8765",
                      "bridge_token": "<token from options or /config/bridge_token>" }
 ```
 
@@ -123,9 +123,11 @@ smartthings_app -> { "bridge_url": "http://smartthings-bridge:8765",
   (or **Configure** → options) lets you edit the bridge URL and token without
   removing the entry.
 
-Use `http://smartthings-bridge:8765` (the addon's internal hostname
-`smartthings-bridge.local.hass.io`, resolvable from Home Assistant), not
-`127.0.0.1`: inside the Home Assistant container `127.0.0.1` is Home Assistant
+Use `http://<addon-hostname>:8765`, the addon's internal hostname shown in its
+log (`Bridge discovery URL: http://<hostname>:8765`). For apps from a custom Git
+repository Supervisor prefixes the slug with the repository hash, so the
+hostname looks like `4e96c00e-smartthings-bridge` (not `smartthings-bridge`).
+Do not use `127.0.0.1`: inside the Home Assistant container it is Home Assistant
 itself, not the addon. `http://<home-assistant-ip>:8765` also works when the
 addon publishes port 8765.
 

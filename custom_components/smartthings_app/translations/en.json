@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Samsung Family Hub with Cloud bridge",
-        "description": "Enter the bridge URL (for the Samsung Family Hub Cloud Bridge addon: http://smartthings-bridge:8765) and the token configured in the addon.",
+        "description": "Enter the bridge URL and the token configured in the Samsung Family Hub Cloud Bridge addon (the addon sends both automatically through discovery; the URL is shown in the addon log).",
         "data": {
           "bridge_url": "Bridge URL",
           "bridge_token": "Bridge token"

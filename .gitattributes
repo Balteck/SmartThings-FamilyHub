@@ -6,3 +6,6 @@ Dockerfile text eol=lf
 *.yml text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+
+addon/smartthings_bridge/rootfs/etc/services.d/*/run text eol=lf
+addon/smartthings_bridge/rootfs/etc/cont-init.d/* text eol=lf
