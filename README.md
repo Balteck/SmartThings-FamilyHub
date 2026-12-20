@@ -234,6 +234,22 @@ Updating: for the Git route use the store's update/reload; for the local route
 replace the folder and **Ricarica/Ricostruisci** the app. When changing
 `bridge_token` or the app files, restart the app so discovery is sent again.
 
+## Releasing
+
+`tools/release.py` cuts a release in one step: it bumps both versions (integration
+`manifest.json` and addon `config.yaml`), commits, creates tag `vX.Y.Z`, pushes
+and creates the GitHub release (using the token stored in Git Credential
+Manager; `--no-release` skips the API call).
+
+```bash
+python3 tools/release.py patch --dry-run       # show what would happen
+python3 tools/release.py 1.1.0 --notes "..."   # bump, commit, tag, push, release
+python3 tools/release.py minor                 # 1.0.1 -> 1.1.0
+```
+
+Then in Home Assistant: HACS picks up the new release for the integration;
+the addon store shows **Aggiorna** (reload the store first).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
