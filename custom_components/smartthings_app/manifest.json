@@ -1,10 +1,11 @@
 {
   "domain": "smartthings_app",
   "name": "SmartThings App (cloud bridge)",
-  "codeowners": [],
+  "codeowners": ["@Balteck"],
   "config_flow": true,
-  "documentation": "https://github.com/",
-  "iot_class": "cloud_push",
+  "documentation": "https://github.com/Balteck/SmartThings-FamilyHub",
+  "issue_tracker": "https://github.com/Balteck/SmartThings-FamilyHub/issues",
+  "iot_class": "cloud_polling",
   "requirements": [],
   "version": "0.1.0"
 }

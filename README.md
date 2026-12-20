@@ -24,6 +24,45 @@ it automatically with the stored refresh token (valid ~24 hours); the
 SmartThings Windows app is not needed at runtime. The CLI login is a one-off:
 run `smartthings devices` once, then start the bridge with `--source cli`.
 
+
+## Project layout
+
+```
+.
+├── custom_components/
+│   └── smartthings_app/          Home Assistant integration
+│       ├── __init__.py
+│       ├── binary_sensor.py
+│       ├── config_flow.py        user, reconfigure, options, Supervisor discovery
+│       ├── const.py
+│       ├── coordinator.py        polls /status every scan_interval
+│       ├── manifest.json
+│       ├── number.py             writable fridge/freezer setpoints
+│       ├── sensor.py             power, energy, temperatures, filter, versions
+│       ├── switch.py             ice maker, Power Cool/Freeze, vacation mode
+│       └── translations/         en.json, it.json
+├── addon/
+│   └── smartthings_bridge/       Home Assistant app (CLI + token bridge)
+│       ├── config.yaml
+│       ├── Dockerfile
+│       ├── DOCS.md
+│       ├── rootfs/
+│       │   ├── etc/cont-init.d/  credential dir, discovery announcement, SSH tunnel setup
+│       │   ├── etc/services.d/   bridge (8765), webui (8099 ingress), sshd (2222)
+│       │   └── opt/smartthings_bridge/
+│       │       ├── bridge.py     token server, CLI refresh
+│       │       └── login_web.py  Samsung Account OAuth login page + callback
+│       └── translations/         en.yaml, it.yaml
+├── windows_bridge/               standalone bridge for Windows (app or CLI token)
+│   ├── bridge.py
+│   └── extract_token.py
+├── tools/
+│   └── merge_statistics.py       merge legacy recorder statistics after re-install
+├── repository.yaml               Home Assistant app repository metadata
+├── LICENSE                       MIT
+└── README.md
+```
+
 ## 1. Windows bridge
 
 For the CLI source (recommended, no dependency on the app staying signed in):
@@ -194,3 +233,7 @@ on HA OS; older releases mounted it inside apps as `/addons`).
 Updating: for the Git route use the store's update/reload; for the local route
 replace the folder and **Ricarica/Ricostruisci** the app. When changing
 `bridge_token` or the app files, restart the app so discovery is sent again.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
