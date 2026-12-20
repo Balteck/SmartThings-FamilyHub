@@ -1,6 +1,6 @@
 {
   "domain": "smartthings_app",
-  "name": "Samsung Family Hub (Cloud Bridge)",
+  "name": "Samsung Family Hub with Cloud bridge",
   "codeowners": ["@Balteck"],
   "config_flow": true,
   "documentation": "https://github.com/Balteck/SmartThings-FamilyHub",
