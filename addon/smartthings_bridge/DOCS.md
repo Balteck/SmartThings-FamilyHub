@@ -1,4 +1,4 @@
-# SmartThings Bridge (CLI)
+# Samsung FamilyHub Cloud Bridge
 
 Home Assistant app that runs:
 
@@ -32,7 +32,7 @@ After the login you can clear the option and restart the app to close port
 
 ### A. Web UI (recommended)
 
-1. Open **SmartThings Bridge** from the HA sidebar (ingress panel).
+1. Open **Samsung FamilyHub Cloud** from the HA sidebar (ingress panel).
 2. Click **Avvia login**: the page shows the Samsung authorize URL.
 3. Open it in your browser, sign in with the Samsung Account and authorize.
 4. SmartThings redirects the browser to `http://localhost:61973/finish?code=...`.

@@ -1,5 +1,5 @@
-name: SmartThings Bridge (CLI)
-description: SmartThings CLI + OAuth token bridge for the smartthings_app Home Assistant integration
+name: Samsung FamilyHub Cloud Bridge
+description: SmartThings CLI login and OAuth token bridge for Samsung Family Hub fridges (smartthings_app integration)
 configuration:
   bridge_token:
     name: Bridge token

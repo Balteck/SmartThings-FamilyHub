@@ -201,7 +201,7 @@ The repository root contains `repository.yaml`; the app is in
    repository you can reach from HA (GitHub, Gitea, ...).
 2. In Home Assistant: **Impostazioni → App → Installa app → ⋮ → Repository**,
    add the repository URL and close.
-3. Reload (⋮ → **Ricarica** if needed), find **SmartThings Bridge (CLI)** and
+3. Reload (⋮ → **Ricarica** if needed), find **Samsung FamilyHub Cloud Bridge** and
    click **Installa**.
 
 #### B. Local app (copy into the local apps share)
@@ -216,14 +216,14 @@ on HA OS; older releases mounted it inside apps as `/addons`).
    (`\\<ha-ip>\local_apps\smartthings_bridge`), the **File editor** app, or
    an SSH shell (`scp -r addon/smartthings_bridge/* root@<ha-ip>:/mnt/data/supervisor/apps/local/smartthings_bridge/`).
 2. In Home Assistant: **Impostazioni → App → Installa app → ⋮ → Ricarica**, then
-   **SmartThings Bridge (CLI)** (under *Local apps*) → **Installa**.
+   **Samsung FamilyHub Cloud Bridge** (under *Local apps*) → **Installa**.
 
 #### After install
 
 1. (Optional) Configure: leave `bridge_token` empty (generated on first start
    in `/config/bridge_token`), `cli_profile: default`, set `ssh_password` only
    if you want the forward-only SSH tunnel on port 2222 for the browser login.
-2. Start the app, open **SmartThings Bridge** in the sidebar and sign in with
+2. Start the app, open **Samsung FamilyHub Cloud** in the sidebar and sign in with
    the Samsung Account following `addon/smartthings_bridge/DOCS.md` step 2.
 3. Copy `custom_components/smartthings_app/` into HA `/config/custom_components/`
    and restart Home Assistant. The app sends the Supervisor discovery, so the
