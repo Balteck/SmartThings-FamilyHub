@@ -92,7 +92,8 @@ def push_and_tag(version: str, message: str, *, dry_run: bool) -> None:
         print(f"[dry-run] git add {MANIFEST.relative_to(ROOT)} {ADDON_CONFIG.relative_to(ROOT)}")
         print(f"[dry-run] git commit -m {message!r}")
         print(f"[dry-run] git tag -a {tag} -m {tag}")
-        print("[dry-run] git push origin main --follow-tags")
+        print("[dry-run] git push origin main")
+        print(f"[dry-run] git push origin {tag}")
         return
     git("add", str(MANIFEST.relative_to(ROOT)), str(ADDON_CONFIG.relative_to(ROOT)))
     git("commit", "-m", message)
