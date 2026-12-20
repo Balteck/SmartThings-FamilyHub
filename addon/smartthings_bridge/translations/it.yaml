@@ -1,4 +1,4 @@
-name: Samsung FamilyHub Cloud Bridge
+name: Samsung Family Hub Cloud Bridge
 description: Login SmartThings CLI e bridge OAuth per frigoriferi Samsung Family Hub (integrazione smartthings_app)
 configuration:
   bridge_token:

@@ -1,4 +1,4 @@
-name: Samsung FamilyHub Cloud Bridge
+name: Samsung Family Hub Cloud Bridge
 version: "0.1.0"
 slug: smartthings_bridge
 description: SmartThings CLI login and OAuth token bridge for Samsung Family Hub fridges (smartthings_app integration)
@@ -15,7 +15,7 @@ audio: false
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:fridge
-panel_title: Samsung FamilyHub Cloud
+panel_title: Samsung Family Hub Cloud
 map:
   - app_config:rw
 ports:
