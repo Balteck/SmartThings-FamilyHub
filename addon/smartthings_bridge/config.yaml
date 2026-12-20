@@ -1,5 +1,5 @@
 name: Samsung Family Hub Cloud Bridge
-version: "1.0.1"
+version: "1.1.0"
 slug: smartthings_bridge
 description: SmartThings CLI login and OAuth token bridge for Samsung Family Hub fridges (smartthings_app integration)
 url: https://github.com/SmartThingsCommunity/smartthings-cli
