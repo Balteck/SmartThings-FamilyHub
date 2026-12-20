@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SmartThings App cloud bridge",
+        "description": "Enter the bridge URL (for the SmartThings Bridge addon: http://smartthings-bridge:8765) and the token configured in the addon.",
+        "data": {
+          "bridge_url": "Bridge URL",
+          "bridge_token": "Bridge token"
+        }
+      },
+      "device": {
+        "title": "Choose device",
+        "description": "Devices returned by SmartThings using the app token.",
+        "data": {
+          "device_id": "Device"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure SmartThings App",
+        "description": "Change bridge URL and token. Device, entities and statistics are kept.",
+        "data": {
+          "bridge_url": "Bridge URL",
+          "bridge_token": "Bridge token (leave empty to keep the current one)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the bridge or exchange its token.",
+      "no_devices": "No devices returned by SmartThings."
+    },
+    "abort": {
+      "already_configured": "Device already configured.",
+      "cannot_connect": "Cannot reach the bridge or exchange its token.",
+      "no_devices": "No devices returned by SmartThings."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SmartThings App options",
+        "description": "Polling interval and bridge connection.",
+        "data": {
+          "scan_interval": "Update interval (seconds)",
+          "bridge_url": "Bridge URL",
+          "bridge_token": "Bridge token (leave empty to keep the current one)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cooler_temperature": {
+        "name": "Fridge temperature"
+      },
+      "freezer_temperature": {
+        "name": "Freezer temperature"
+      },
+      "power": {
+        "name": "Power"
+      },
+      "energy": {
+        "name": "Total energy"
+      },
+      "last_month_energy": {
+        "name": "Last month energy"
+      },
+      "this_month_energy": {
+        "name": "This month energy"
+      },
+      "water_filter_usage": {
+        "name": "Water filter usage"
+      },
+      "water_filter_status": {
+        "name": "Water filter status",
+        "state": {
+          "normal": "Normal",
+          "replace": "Replace",
+          "wash": "Wash",
+          "notused": "Not used"
+        }
+      },
+      "icemaker_state": {
+        "name": "Ice maker state",
+        "state": {
+          "running": "Running",
+          "ready": "Ready"
+        }
+      },
+      "software_version": {
+        "name": "Software version"
+      },
+      "firmware_version": {
+        "name": "Firmware version"
+      }
+    },
+    "binary_sensor": {
+      "cooler_door": {
+        "name": "Fridge door"
+      },
+      "freezer_door": {
+        "name": "Freezer door"
+      },
+      "energy_saving_mode": {
+        "name": "Energy saving mode"
+      },
+      "vacation_mode": {
+        "name": "Vacation mode"
+      },
+      "update_available": {
+        "name": "Update available"
+      }
+    },
+    "switch": {
+      "icemaker_switch": {
+        "name": "Ice maker"
+      },
+      "power_cool": {
+        "name": "Power Cool"
+      },
+      "power_freeze": {
+        "name": "Power Freeze"
+      },
+      "vacation_switch": {
+        "name": "Vacation mode"
+      }
+    },
+    "number": {
+      "cooler_setpoint": {
+        "name": "Fridge setpoint"
+      },
+      "freezer_setpoint": {
+        "name": "Freezer setpoint"
+      }
+    }
+  }
+}

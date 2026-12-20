@@ -1,0 +1,8 @@
+#!/usr/bin/with-contenv bashio
+# Optional forward-only SSH server (port 2222) for the OAuth callback tunnel.
+if [ ! -f /run/ssh-enabled ]; then
+    bashio::log.info "SSH tunnel server disabled"
+    exec sleep infinity
+fi
+bashio::log.info "Starting forward-only SSH server on port 2222"
+exec /usr/sbin/sshd -D -e -f /etc/ssh/sshd_config

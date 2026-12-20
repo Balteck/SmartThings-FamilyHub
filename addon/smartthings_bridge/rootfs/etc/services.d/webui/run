@@ -1,0 +1,7 @@
+#!/usr/bin/with-contenv bashio
+# Web UI (ingress) for the SmartThings OAuth login and token status.
+export XDG_DATA_HOME=/config/xdg
+export CLI_PROFILE="$(bashio::config 'cli_profile' 'default')"
+export ST_CREDENTIALS_PATH="/config/xdg/@smartthings/cli/credentials.json"
+export ST_WEB_PORT=8099
+exec python3 /opt/smartthings_bridge/login_web.py

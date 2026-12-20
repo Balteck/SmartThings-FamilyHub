@@ -1,0 +1,25 @@
+#!/usr/bin/with-contenv bashio
+# Token bridge: serves /token to the smartthings_app integration.
+export XDG_DATA_HOME=/config/xdg
+if [ -z "${BRIDGE_TOKEN+x}" ]; then
+    BRIDGE_TOKEN="$(bashio::config 'bridge_token' '')"
+fi
+if [ -z "${BRIDGE_TOKEN}" ] && [ -s /config/bridge_token ]; then
+    BRIDGE_TOKEN="$(cat /config/bridge_token)"
+fi
+if [ -z "${CLI_PROFILE+x}" ]; then
+    CLI_PROFILE="$(bashio::config 'cli_profile' 'default')"
+fi
+
+bashio::log.info "Starting SmartThings bridge (source=cli, profile=${CLI_PROFILE})"
+if [ -z "${BRIDGE_TOKEN}" ]; then
+    bashio::log.warning "bridge_token is empty: /token is exposed without authentication on port 8765!"
+fi
+
+exec python3 /opt/smartthings_bridge/bridge.py \
+    --source cli \
+    --host 0.0.0.0 \
+    --port 8765 \
+    --api-token "${BRIDGE_TOKEN}" \
+    --cli-profile "${CLI_PROFILE}" \
+    --cli-credentials /config/xdg/@smartthings/cli/credentials.json

@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SmartThings App (cloud bridge)",
+        "description": "Inserisci l'URL del bridge (per l'addon SmartThings Bridge: http://smartthings-bridge:8765) e il token configurato nell'addon.",
+        "data": {
+          "bridge_url": "URL del bridge",
+          "bridge_token": "Token del bridge"
+        }
+      },
+      "device": {
+        "title": "Scegli dispositivo",
+        "description": "Dispositivi restituiti da SmartThings con il token dell'app.",
+        "data": {
+          "device_id": "Dispositivo"
+        }
+      },
+      "reconfigure": {
+        "title": "Riconfigura SmartThings App",
+        "description": "Modifica URL e token del bridge. Il dispositivo, le entità e le statistiche restano invariati.",
+        "data": {
+          "bridge_url": "URL del bridge",
+          "bridge_token": "Token del bridge (lascia vuoto per mantenere quello attuale)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile contattare il bridge o scambiare il token.",
+      "no_devices": "SmartThings non ha restituito dispositivi."
+    },
+    "abort": {
+      "already_configured": "Dispositivo già configurato.",
+      "cannot_connect": "Impossibile contattare il bridge o scambiare il token.",
+      "no_devices": "SmartThings non ha restituito dispositivi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni SmartThings App",
+        "description": "Intervallo di polling e connessione al bridge.",
+        "data": {
+          "scan_interval": "Intervallo di aggiornamento (secondi)",
+          "bridge_url": "URL del bridge",
+          "bridge_token": "Token del bridge (lascia vuoto per mantenere quello attuale)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cooler_temperature": {
+        "name": "Temperatura frigo"
+      },
+      "freezer_temperature": {
+        "name": "Temperatura congelatore"
+      },
+      "power": {
+        "name": "Potenza"
+      },
+      "energy": {
+        "name": "Energia totale"
+      },
+      "last_month_energy": {
+        "name": "Energia mese scorso"
+      },
+      "this_month_energy": {
+        "name": "Energia mese corrente"
+      },
+      "water_filter_usage": {
+        "name": "Utilizzo filtro acqua"
+      },
+      "water_filter_status": {
+        "name": "Stato filtro acqua",
+        "state": {
+          "normal": "Normale",
+          "replace": "Da sostituire",
+          "wash": "Da lavare",
+          "notused": "Non utilizzato"
+        }
+      },
+      "icemaker_state": {
+        "name": "Stato fabbricatore ghiaccio",
+        "state": {
+          "running": "In funzione",
+          "ready": "Pronto"
+        }
+      },
+      "software_version": {
+        "name": "Versione software"
+      },
+      "firmware_version": {
+        "name": "Versione firmware"
+      }
+    },
+    "binary_sensor": {
+      "cooler_door": {
+        "name": "Porta frigo"
+      },
+      "freezer_door": {
+        "name": "Porta congelatore"
+      },
+      "energy_saving_mode": {
+        "name": "Risparmio energetico"
+      },
+      "vacation_mode": {
+        "name": "Modalità vacanza"
+      },
+      "update_available": {
+        "name": "Aggiornamento disponibile"
+      }
+    },
+    "switch": {
+      "icemaker_switch": {
+        "name": "Fabbricatore ghiaccio"
+      },
+      "power_cool": {
+        "name": "Raffreddamento rapido"
+      },
+      "power_freeze": {
+        "name": "Congelamento rapido"
+      },
+      "vacation_switch": {
+        "name": "Modalità vacanza"
+      }
+    },
+    "number": {
+      "cooler_setpoint": {
+        "name": "Setpoint frigo"
+      },
+      "freezer_setpoint": {
+        "name": "Setpoint congelatore"
+      }
+    }
+  }
+}

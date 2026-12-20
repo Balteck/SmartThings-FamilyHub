@@ -1,0 +1,12 @@
+name: SmartThings Bridge (CLI)
+description: SmartThings CLI e bridge OAuth per l'integrazione Home Assistant smartthings_app
+configuration:
+  bridge_token:
+    name: Token del bridge
+    description: (Opzionale) Segreto richiesto nell'header X-Bridge-Token su /token. Se vuoto l'addon ne genera uno casuale in /config/bridge_token e lo invia all'integrazione.
+  cli_profile:
+    name: Profilo CLI
+    description: Nome del profilo della CLI SmartThings (di solito default).
+  ssh_password:
+    name: Password tunnel SSH
+    description: Password del server SSH integrato (porta 2222, utente tunnel) usato solo per il tunnel del login OAuth. Vuota per disabilitare il server SSH.
