@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "SmartThings App cloud bridge",
+        "title": "Samsung Family Hub (Cloud Bridge)",
         "description": "Enter the bridge URL (for the Samsung FamilyHub Cloud Bridge addon: http://smartthings-bridge:8765) and the token configured in the addon.",
         "data": {
           "bridge_url": "Bridge URL",
@@ -17,7 +17,7 @@
         }
       },
       "reconfigure": {
-        "title": "Reconfigure SmartThings App",
+        "title": "Reconfigure Samsung Family Hub (Cloud Bridge)",
         "description": "Change bridge URL and token. Device, entities and statistics are kept.",
         "data": {
           "bridge_url": "Bridge URL",
@@ -38,7 +38,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "SmartThings App options",
+        "title": "Samsung Family Hub (Cloud Bridge) options",
         "description": "Polling interval and bridge connection.",
         "data": {
           "scan_interval": "Update interval (seconds)",

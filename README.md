@@ -97,7 +97,7 @@ Endpoints:
 ### Polling interval
 
 Default 30 s (`DEFAULT_SCAN_INTERVAL` in `const.py`). Configurable per entry:
-**Settings → Devices & services → SmartThings App → Configure** (options flow,
+**Settings → Devices & services → Samsung Family Hub (Cloud Bridge) → Configure** (options flow,
 range 5–600 s). The coordinator reads `entry.options["scan_interval"]` and the
 entry reloads automatically when it changes.
 
@@ -121,8 +121,8 @@ Notes:
 Copy `custom_components/smartthings_app` into the HA `custom_components`
 directory and restart Home Assistant.
 
-Settings → Devices & services → Add integration → **SmartThings App (cloud
-bridge)**:
+Settings → Devices & services → Add integration → **Samsung Family Hub
+(Cloud Bridge)**:
 
 1. Bridge URL: `http://<bridge-host>:8765`
 2. Bridge token: the `ST_BRIDGE_TOKEN` value
