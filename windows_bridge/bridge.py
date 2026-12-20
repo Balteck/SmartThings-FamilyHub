@@ -198,6 +198,14 @@ class TokenBroker:
                 data = json.load(response)
         except urllib.error.HTTPError as err:
             detail = err.read().decode("utf-8", "replace")[:300]
+            if err.code in (401, 403):
+                hint = (
+                    " Samsung may have suspended the CLI client or the account needs a "
+                    "paid API plan; open the addon web page and sign in again."
+                )
+                raise BridgeError(
+                    f"SmartThings token swap failed with HTTP {err.code}: {detail}.{hint}"
+                ) from err
             raise BridgeError(
                 f"SmartThings token swap failed with HTTP {err.code}: {detail}"
             ) from err
@@ -222,6 +230,10 @@ class TokenBroker:
     def token(self, force: bool = False) -> tuple[str, int]:
         """Return the SmartThings JWT and its expiry (epoch seconds)."""
         return self.jwt(force=force)
+
+    def check(self) -> dict:
+        """Return a diagnostic dict for /status without touching the token."""
+        return {"source": "app", "ok": True, "settings": self._settings.path}
 
 
 class CliTokenBroker:
@@ -289,6 +301,12 @@ class CliTokenBroker:
                 data = json.load(response)
         except urllib.error.HTTPError as err:
             detail = err.read().decode("utf-8", "replace")[:300]
+            if err.code in (401, 403):
+                raise BridgeError(
+                    f"SmartThings CLI token refresh rejected with HTTP {err.code}: {detail}. "
+                    "The refresh token is expired or revoked (or Samsung suspended the CLI "
+                    "client): sign in again from the addon web page."
+                ) from err
             raise BridgeError(
                 f"SmartThings CLI token refresh failed with HTTP {err.code}: {detail}. "
                 "Re-run 'smartthings devices' to sign in again."
@@ -336,6 +354,27 @@ class CliTokenBroker:
                 return access, expires
             raise BridgeError("SmartThings CLI credentials contain no token.")
 
+    def check(self) -> dict:
+        """Return a diagnostic dict for /status without touching the token."""
+        result: dict = {"source": "cli", "credentials": self.credentials_path}
+        try:
+            data = self._read()
+        except BridgeError as err:
+            result["ok"] = False
+            result["error"] = str(err)
+            return result
+        profile = data[self.profile_key]
+        expires = self._expires_epoch(profile.get("expires"))
+        result.update(
+            ok=bool(profile.get("accessToken")),
+            has_access_token=bool(profile.get("accessToken")),
+            has_refresh_token=bool(profile.get("refreshToken")),
+            expires=expires,
+            expires_in=max(0, expires - int(time.time())),
+            profile=self.profile_key,
+        )
+        return result
+
 
 class Handler(BaseHTTPRequestHandler):
     broker: TokenBroker
@@ -361,11 +400,20 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/health":
             self._send(200, {"status": "ok"})
             return
+        if self.path == "/status":
+            check = getattr(self.broker, "check", None)
+            if check is None:
+                self._send(200, {"source": "app", "ok": True})
+                return
+            self._send(200, check())
+            return
         if self.path == "/token":
             try:
                 jwt, expires = self.broker.token(force=False)
             except BridgeError as err:
-                self._send(502, {"error": str(err)})
+                text = str(err)
+                LOG.error("Bridge token error: %s", text)
+                self._send(502, {"error": text})
                 return
             self._send(
                 200,

@@ -131,8 +131,16 @@ Do not use `127.0.0.1`: inside the Home Assistant container it is Home Assistant
 itself, not the addon. `http://<home-assistant-ip>:8765` also works when the
 addon publishes port 8765.
 
-The bridge only serves `/health` and `/token`; HA calls `api.smartthings.com`
-directly.
+The bridge only serves `/health`, `/status` and `/token`; HA calls
+`api.smartthings.com` directly. `/status` (same `X-Bridge-Token` header) returns
+the credentials state without touching the token: source, whether an access
+and a refresh token are stored, expiry and `expires_in` seconds — useful to
+check the 24-hour refresh.
+
+```bash
+curl -s -H "X-Bridge-Token: $(cat /config/bridge_token)" \
+  http://smartthings-bridge:8765/status | python3 -m json.tool
+```
 
 ## Tokens and refresh
 
@@ -141,5 +149,8 @@ refreshes it via `https://auth-global.api.smartthings.com/oauth/token` and
 rotates `credentials.json` atomically. Do not run a second bridge or CLI
 refresh against a copy of the same file: the refresh token is single-use.
 
-If the refresh token is revoked/expired, `/token` returns 502 with an error and
-you repeat step 2.
+If the refresh token is revoked/expired, `/token` returns 502 with an error
+(and the bridge logs `Bridge token error: ... 401/403 ...`), and you repeat step
+2. A 401/403 on the refresh call can also mean Samsung revoked the CLI client
+or that the account needs a paid API plan; see the README section "SmartThings
+API plans" for the difference.

@@ -165,6 +165,40 @@ Then start Home Assistant.
   Samsung can change token formats, endpoints or scopes at any time.
 - The app token must be refreshed by the app; if the app is signed out or the
   Samsung Account session expires, the bridge fails until the app refreshes it.
+
+### SmartThings API plans (Nov-Dec 2026) and why not a PAT
+
+Since November 4, 2026 Samsung sells the direct cloud API ("API Access Apps",
+OAuth apps registered by a developer) through paid **Developer Plan** /
+**Business Plan** subscriptions. From **December 15, 2026** an app without a
+paid plan is suspended at the gateway (the app is not deleted, its API calls
+are refused). That is why the official Home Assistant `smartthings`
+integration stopped on December 16, 2026: its OAuth app lost access. HA now
+asks for a Personal Access Token only to *provision* a per-user OAuth app, and
+shows "SmartThings API Plan required" (`entitlement_required`) when the account
+has no plan.
+
+Personal Access Tokens (PATs) still exist on `account.smartthings.com/tokens`,
+but Samsung describes them as meant for temporary developer testing and
+lightweight scripts, not for ongoing integrations, and they do not remove the
+plan requirement for API Access Apps.
+
+This project does not use an API Access App, so it is not affected today:
+
+| Credential source | What it is | Plan needed |
+|---|---|---|
+| `--source cli` (addon, default on Linux) | OAuth token of the SmartThings CLI public client (`controller:stCli`, `d18cf96e-...`) | no — the CLI stays free for both paid and non-paid users |
+| `--source app` (Windows) | token of the official SmartThings app, exchanged at `client.smartthings.com/caravel/oauth/swap_token` | no |
+| Home Assistant `smartthings` integration | own OAuth API Access App | **yes** (from Dec 15, 2026) |
+| PAT pasted in an integration | used to create an OAuth app | **yes** |
+
+Consequences: a PAT is not a useful fallback; the real fallback is `--source
+app` (the Windows app, free) or, as a last resort and without 2FA support, a
+direct Samsung Account email/password login (`us-auth2.samsungosp.com`, not
+documented by Samsung). The CLI source may stop working if Samsung revokes the
+`controller:stCli` client; in that case the addon log will show a 401/403 from
+`auth-global.api.smartthings.com/oauth/token`.
+
 - No local OCF access: the fridge's firmware does not expose a usable local
   stack (see the LocalThings probe results).
 
